@@ -1,0 +1,77 @@
+==================================================
+SCHEMA B CLEANING STARTED
+==================================================
+
+Input File     : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/20260716_155928_pollution1.csv
+Output File    : cleaned_data/agencyB_20260716_155928_pollution1_clean.csv
+Rejected File  : rejected_data/agencyB_20260716_155928_pollution1_clean_rejected.csv
+
+Schema Validation
+--------------------------------
+Schema Validation Passed
+
+
+==================================================
+SCHEMA B CLEANING SUMMARY
+==================================================
+
+Rows Read                : 3493
+Rows Written             : 3493
+Rows Rejected            : 0
+Duplicate Rows           : 0
+
+Validation Statistics
+--------------------------------
+Missing Mandatory Fields : 0
+Invalid Coordinates      : 0
+Invalid Timestamps       : 0
+Invalid Pollutants       : 0
+Invalid Numeric Values   : 0
+Logical Reading Errors   : 0
+
+Rejected Reasons
+--------------------------------
+No rows were rejected.
+
+CSV Column Mapping
+--------------------------------
+country         -> country
+state           -> state
+city            -> city
+station         -> station
+last_update     -> last_update
+latitude        -> latitude
+longitude       -> longitude
+pollutant_id    -> pollutant_id
+pollutant_min   -> pollutant_min
+pollutant_max   -> pollutant_max
+pollutant_avg   -> pollutant_avg
+
+Columns Not Stored
+--------------------------------
+Year
+Reason : Derived from last_update when required.
+
+Month
+Reason : Derived from last_update when required.
+
+Quarter
+Reason : Derived from last_update when required.
+
+Season
+Reason : Derived using last_update and season_master.
+
+Population Density
+Reason : Calculated from population and city area when required.
+
+Population Category
+Reason : Derived from population during analysis.
+
+==================================================
+SCHEMA B CLEANING COMPLETED
+==================================================
+
+Execution Time : 0.03 seconds
+Cleaned File  : cleaned_data/agencyB_20260716_155928_pollution1_clean.csv
+Rejected File : Not created because no rows were rejected
+Log File      : logs/agencyB_20260716_155928_pollution1_clean.log

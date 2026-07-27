@@ -1,0 +1,4 @@
+row_number,station_id,reading_timestamp,pollutant_id,reason,stage,original_record
+,1,07-18-2026 21:00:00,SO2,Could not find the 'pollutant_id' column of 'pollution_station_reading' in the schema cache,Database Batch 1,"{""station_id"":1,""reading_timestamp"":""07-18-2026 21:00:00"",""pollutant_id"":""SO2"",""pollutant_min"":5,""pollutant_avg"":6,""pollutant_max"":8}"
+,2,07-18-2026 21:00:00,NO2,Could not find the 'pollutant_id' column of 'pollution_station_reading' in the schema cache,Database Batch 1,"{""station_id"":2,""reading_timestamp"":""07-18-2026 21:00:00"",""pollutant_id"":""NO2"",""pollutant_min"":4,""pollutant_avg"":8,""pollutant_max"":15}"
+,1,07-18-2026 21:00:00,CO,Could not find the 'pollutant_id' column of 'pollution_station_reading' in the schema cache,Database Batch 1,"{""station_id"":1,""reading_timestamp"":""07-18-2026 21:00:00"",""pollutant_id"":""CO"",""pollutant_min"":17,""pollutant_avg"":21,""pollutant_max"":31}"

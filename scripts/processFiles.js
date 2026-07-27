@@ -1,21 +1,25 @@
 const fs = require("fs");
 const path = require("path");
+
 require("dotenv").config();
-const rejectFile = require("./rejectFile");
-const createFolders = require("./createFolders");
+
 const config = require("../config/schemaConfig.json");
 
+const createFolders = require("./createFolders");
 const logger = require("./logger");
 const archiveFile = require("./archiveFile");
+const rejectFile = require("./rejectFile");
 
 const validateSchema = require("./validateSchema");
-const importPollution = require("./importPollution");
 
 const cleanSchemaA = require("./cleanSchemaA");
 const cleanSchemaB = require("./cleanSchemaB");
 
 const transformSchemaA = require("./transformSchemaA");
 const transformSchemaB = require("./transformSchemaB");
+
+const importPollution = require("./importPollution");
+const importStationReading = require("./importStationReading");
 
 async function processFiles() {
 
@@ -32,6 +36,7 @@ async function processFiles() {
             source.folder
         );
 
+        logger.info("");
         logger.info("========================================");
         logger.info(`Agency : ${source.agency}`);
         logger.info(`Schema : ${source.schema}`);
@@ -60,76 +65,142 @@ async function processFiles() {
             const fullPath = path.join(inputFolder, file);
 
             logger.info("----------------------------------------");
-            logger.info(`Processing File : ${fullPath}`);
+            logger.info(`Processing File : ${file}`);
 
             try {
 
-                // STEP 1 : Schema Validation
+                /*
+                =========================================
+                STEP 1 : VALIDATE SCHEMA
+                =========================================
+                */
 
-                await validateSchema(fullPath, source.schema);
+                await validateSchema(
+                    fullPath,
+                    source.schema
+                );
 
-                let cleanedFile;
-                let transformedFile;
+                let cleanResult;
+                let transformResult;
+                let importResult;
 
-                switch (source.schema) {
+                /*
+                =========================================
+                SCHEMA A
+                =========================================
+                */
 
-                    case "SchemaA":
+                if (source.schema === "SchemaA") {
 
-                        cleanedFile = await cleanSchemaA(fullPath);
+                    cleanResult =
+                        await cleanSchemaA(fullPath);
 
-                        transformedFile = await transformSchemaA(cleanedFile);
-
-                        await importPollution(transformedFile);
-
-                        break;
-
-                    case "SchemaB":
-
-                        cleanedFile = await cleanSchemaB(fullPath);
-
-                        transformedFile = await transformSchemaB(cleanedFile);
-
-                        await importPollution(transformedFile);
-
-                        break;
-
-                    default:
-
-                        logger.warning(
-                            `Unsupported Schema : ${source.schema}`
+                    transformResult =
+                        await transformSchemaA(
+                            cleanResult.cleanFile
                         );
 
-                        continue;
+                    importResult =
+                        await importPollution(
+                            transformResult.transformedFile
+                        );
 
                 }
 
-                // STEP 5 : Archive Processed File
+                /*
+                =========================================
+                SCHEMA B
+                =========================================
+                */
 
-                await archiveFile(fullPath, source.agency);
+                else if (source.schema === "SchemaB") {
+
+                    cleanResult =
+                        await cleanSchemaB(fullPath);
+
+                    transformResult =
+                        await transformSchemaB(
+                            cleanResult.cleanFile
+                        );
+
+                    importResult =
+                        await importStationReading(
+                            transformResult.transformedFile
+                        );
+
+                }
+
+                else {
+
+                    logger.warning(
+                        `Unsupported Schema : ${source.schema}`
+                    );
+
+                    continue;
+
+                }
+
+                /*
+                =========================================
+                ARCHIVE ORIGINAL FILE
+                =========================================
+                */
+
+                await archiveFile(
+                    fullPath,
+                    source.agency
+                );
+
+                /*
+                =========================================
+                SUMMARY
+                =========================================
+                */
 
                 logger.info("----------------------------------------");
                 logger.info("File Processed Successfully");
-                logger.info(`Clean File : ${cleanedFile}`);
-                logger.info(`Transformed File : ${transformedFile}`);
+                logger.info(`Clean File       : ${cleanResult.cleanFile}`);
+                logger.info(`Transformed File : ${transformResult.transformedFile}`);
+                logger.info(`Rows Inserted    : ${importResult.statistics.rowsInserted}`);
 
             }
 
-            catch (err) {
+            catch (error) {
 
                 logger.error("----------------------------------------");
                 logger.error("Processing Failed");
-                logger.error(err.message);
-                await rejectFile(fullPath, source.folder);
+                logger.error(error.message);
+
+                await rejectFile(
+                    fullPath,
+                    source.folder
+                );
+
             }
 
         }
 
     }
 
+    logger.info("");
     logger.info("========================================");
     logger.info("ETL Process Completed");
     logger.info("========================================");
 
 }
 
-processFiles();
+processFiles()
+    .then(() => {
+
+        console.log("ETL completed successfully.");
+
+    })
+    .catch((error) => {
+
+        console.error("ETL failed.");
+
+        console.error(error);
+
+        process.exit(1);
+
+    });

@@ -1,0 +1,124 @@
+==================================================
+SCHEMA A CLEANING STARTED
+==================================================
+
+Input File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA/20260727_164217_20260727_163258_20260716_155607_pollution.csv
+Output File : cleaned_data/agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean.csv
+Rejected File : rejected_data/agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_rejected.csv
+
+Detected Columns
+-------------------------------------------
+City
+Date
+PM2.5
+PM10
+NO
+NO2
+NOx
+NH3
+CO
+SO2
+O3
+Benzene
+Toluene
+Xylene
+AQI
+AQI_Bucket
+
+Schema Validation
+-------------------------------------------
+✓ City
+✓ Date
+✓ PM2.5
+✓ PM10
+✓ NO
+✓ NO2
+✓ NOx
+✓ NH3
+✓ CO
+✓ SO2
+✓ O3
+✓ Benzene
+✓ Toluene
+✓ Xylene
+✓ AQI
+✓ AQI_Bucket
+
+Schema Validation Passed
+
+
+==================================================
+CLEANING SUMMARY
+==================================================
+Rows Read                : 29531
+Valid Rows               : 29531
+Rejected Rows            : 0
+Duplicate Rows           : 0
+
+Missing Value Statistics
+-------------------------------------------
+AQI                  : 4681
+Benzene              : 5623
+CO                   : 2059
+NH3                  : 10328
+NO                   : 3582
+NO2                  : 3585
+NOx                  : 4185
+O3                   : 4022
+PM10                 : 11140
+PM2.5                : 4598
+SO2                  : 3854
+Toluene              : 8041
+Xylene               : 18109
+
+Invalid Numeric Values
+-------------------------------------------
+
+Rejected Reason Summary
+-------------------------------------------
+
+CSV -> DATABASE COLUMN MAPPING
+-------------------------------------------
+City           -> city_id (resolved during transformation)
+Date           -> observation_date
+PM2.5          -> pm25
+PM10           -> pm10
+NO             -> no
+NO2            -> no2
+NOx            -> nox
+NH3            -> nh3
+CO             -> co
+SO2            -> so2
+O3             -> o3
+Benzene        -> benzene
+Toluene        -> toluene
+Xylene         -> xylene
+AQI            -> aqi
+AQI_Bucket     -> aqi_bucket
+
+COLUMNS NOT STORED
+-------------------------------------------
+Year
+Reason : Derived from observation_date
+
+Month
+Reason : Derived from observation_date
+
+Quarter
+Reason : Derived from observation_date
+
+Season
+Reason : Derived using season_master
+
+Density
+Reason : Calculated using Population / Area
+
+Population Category
+Reason : Derived during reporting
+
+
+==================================================
+PROCESS COMPLETED SUCCESSFULLY
+==================================================
+Execution Time : 0.23 seconds
+Clean File     : cleaned_data/agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean.csv

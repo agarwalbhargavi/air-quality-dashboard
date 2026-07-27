@@ -1,0 +1,74 @@
+==================================================
+IMPORT STATION READINGS
+==================================================
+
+Input File : transformed_data/cleaned_data_agencyB_20260716_155928_pollution1_clean_transformed.csv
+Target Table : pollution_station_reading
+Batch Size : 500
+
+Schema Validation
+--------------------------------
+Schema Validation Passed
+
+Batch 1 : 0 inserted, 500 duplicates skipped
+Batch 2 : 2 inserted, 498 duplicates skipped
+Batch 3 : 4 inserted, 496 duplicates skipped
+Batch 4 : 1 inserted, 291 duplicates skipped
+
+==================================================
+IMPORT SUMMARY
+==================================================
+
+Rows Read                    : 1792
+Rows Prepared                : 1792
+Rows Inserted                : 7
+Duplicate Rows Skipped       : 1785
+Pre-Insert Rejections        : 0
+Database Rejections          : 0
+Batches Processed            : 4
+Batches Failed               : 0
+
+Pre-Insert Rejection Reasons
+--------------------------------
+No validation failures.
+
+Database Errors
+--------------------------------
+No database errors.
+
+Database Mapping
+--------------------------------
+station_id         -> station_id
+reading_timestamp  -> reading_timestamp
+pollutant_id       -> pollutant_id
+pollutant_min      -> pollutant_min
+pollutant_avg      -> pollutant_avg
+pollutant_max      -> pollutant_max
+
+Columns Not Stored
+--------------------------------
+station_name
+Reason : Already represented using station_id.
+
+city
+Reason : Available through station_master.
+
+state
+Reason : Available through city_master.
+
+latitude
+Reason : Stored in station_master.
+
+longitude
+Reason : Stored in station_master.
+
+country
+Reason : Available through state hierarchy.
+
+==================================================
+IMPORT COMPLETED
+==================================================
+
+Execution Time : 1.61 seconds
+Rejected File : Not Created
+Log File : logs/cleaned_data_agencyB_20260716_155928_pollution1_clean_transformed_import.log

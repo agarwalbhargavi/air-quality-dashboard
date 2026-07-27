@@ -1,0 +1,71 @@
+==================================================
+IMPORT STATION READINGS
+==================================================
+
+Input File : transformed_data/cleaned_data_agencyB_20260721_181508_20260716_155928_pollution1_clean_transformed.csv
+Target Table : pollution_station_reading
+Batch Size : 500
+
+Schema Validation
+--------------------------------
+Schema Validation Passed
+
+Batch 1 Failed : Could not find the 'pollutant_id' column of 'pollution_station_reading' in the schema cache
+
+==================================================
+IMPORT SUMMARY
+==================================================
+
+Rows Read                    : 3
+Rows Prepared                : 3
+Rows Inserted                : 0
+Duplicate Rows Skipped       : 0
+Pre-Insert Rejections        : 0
+Database Rejections          : 3
+Batches Processed            : 1
+Batches Failed               : 1
+
+Pre-Insert Rejection Reasons
+--------------------------------
+No validation failures.
+
+Database Errors
+--------------------------------
+Could not find the 'pollutant_id' column of 'pollution_station_reading' in the schema cache : 3
+
+Database Mapping
+--------------------------------
+station_id         -> station_id
+reading_timestamp  -> reading_timestamp
+pollutant_id       -> pollutant_id
+pollutant_min      -> pollutant_min
+pollutant_avg      -> pollutant_avg
+pollutant_max      -> pollutant_max
+
+Columns Not Stored
+--------------------------------
+station_name
+Reason : Already represented using station_id.
+
+city
+Reason : Available through station_master.
+
+state
+Reason : Available through city_master.
+
+latitude
+Reason : Stored in station_master.
+
+longitude
+Reason : Stored in station_master.
+
+country
+Reason : Available through state hierarchy.
+
+==================================================
+IMPORT COMPLETED
+==================================================
+
+Execution Time : 9.22 seconds
+Rejected File : rejected_data/cleaned_data_agencyB_20260721_181508_20260716_155928_pollution1_clean_transformed_import_rejected.csv
+Log File : logs/cleaned_data_agencyB_20260721_181508_20260716_155928_pollution1_clean_transformed_import.log

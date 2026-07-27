@@ -1,0 +1,156 @@
+==================================================
+POLLUTION IMPORT STARTED
+==================================================
+
+Input file    : transformed_data/cleaned_data_agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean_transformed.csv
+Target table  : pollution_city_day
+Batch size    : 500
+Log file      : logs/cleaned_data_agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean_transformed_import.log
+
+INPUT SCHEMA VALIDATION
+-------------------------------------------
+Columns detected : 16
+
+✓ city_id
+✓ observation_date
+✓ pm25
+✓ pm10
+✓ no
+✓ no2
+✓ nox
+✓ nh3
+✓ co
+✓ so2
+✓ o3
+✓ benzene
+✓ toluene
+✓ xylene
+✓ aqi
+✓ aqi_bucket
+
+Schema validation passed.
+
+IMPORT PROCESS
+-------------------------------------------
+Rows prepared for import: 23811
+
+✓ Batch 1: 500 inserted, 0 duplicates skipped
+✓ Batch 2: 500 inserted, 0 duplicates skipped
+✓ Batch 3: 500 inserted, 0 duplicates skipped
+✓ Batch 4: 500 inserted, 0 duplicates skipped
+✓ Batch 5: 500 inserted, 0 duplicates skipped
+✓ Batch 6: 500 inserted, 0 duplicates skipped
+✓ Batch 7: 500 inserted, 0 duplicates skipped
+✓ Batch 8: 500 inserted, 0 duplicates skipped
+✓ Batch 9: 500 inserted, 0 duplicates skipped
+✓ Batch 10: 500 inserted, 0 duplicates skipped
+✓ Batch 11: 500 inserted, 0 duplicates skipped
+✓ Batch 12: 500 inserted, 0 duplicates skipped
+✓ Batch 13: 500 inserted, 0 duplicates skipped
+✓ Batch 14: 500 inserted, 0 duplicates skipped
+✓ Batch 15: 500 inserted, 0 duplicates skipped
+✓ Batch 16: 500 inserted, 0 duplicates skipped
+✓ Batch 17: 500 inserted, 0 duplicates skipped
+✓ Batch 18: 500 inserted, 0 duplicates skipped
+✓ Batch 19: 500 inserted, 0 duplicates skipped
+✓ Batch 20: 500 inserted, 0 duplicates skipped
+✓ Batch 21: 500 inserted, 0 duplicates skipped
+✓ Batch 22: 500 inserted, 0 duplicates skipped
+✓ Batch 23: 500 inserted, 0 duplicates skipped
+✓ Batch 24: 500 inserted, 0 duplicates skipped
+✓ Batch 25: 500 inserted, 0 duplicates skipped
+✓ Batch 26: 500 inserted, 0 duplicates skipped
+✓ Batch 27: 500 inserted, 0 duplicates skipped
+✓ Batch 28: 500 inserted, 0 duplicates skipped
+✓ Batch 29: 500 inserted, 0 duplicates skipped
+✓ Batch 30: 500 inserted, 0 duplicates skipped
+✓ Batch 31: 500 inserted, 0 duplicates skipped
+✓ Batch 32: 500 inserted, 0 duplicates skipped
+✓ Batch 33: 500 inserted, 0 duplicates skipped
+✓ Batch 34: 500 inserted, 0 duplicates skipped
+✓ Batch 35: 500 inserted, 0 duplicates skipped
+✓ Batch 36: 500 inserted, 0 duplicates skipped
+✓ Batch 37: 500 inserted, 0 duplicates skipped
+✓ Batch 38: 500 inserted, 0 duplicates skipped
+✓ Batch 39: 500 inserted, 0 duplicates skipped
+✓ Batch 40: 500 inserted, 0 duplicates skipped
+✓ Batch 41: 500 inserted, 0 duplicates skipped
+✓ Batch 42: 500 inserted, 0 duplicates skipped
+✓ Batch 43: 500 inserted, 0 duplicates skipped
+✓ Batch 44: 500 inserted, 0 duplicates skipped
+✓ Batch 45: 500 inserted, 0 duplicates skipped
+✓ Batch 46: 500 inserted, 0 duplicates skipped
+✓ Batch 47: 500 inserted, 0 duplicates skipped
+✓ Batch 48: 311 inserted, 0 duplicates skipped
+
+==================================================
+IMPORT SUMMARY
+==================================================
+Rows read                   : 23811
+Rows prepared               : 23811
+Rows inserted               : 23811
+Duplicates skipped          : 0
+Pre-insert rejected rows    : 0
+Database rejected rows      : 0
+Batches processed           : 48
+Batches failed              : 0
+
+PRE-INSERT REJECTION REASONS
+-------------------------------------------
+No rows failed pre-insert validation.
+
+DATABASE ERRORS
+-------------------------------------------
+No database insertion errors.
+
+COLUMNS INSERTED
+-------------------------------------------
+✓ city_id
+✓ observation_date
+✓ pm25
+✓ pm10
+✓ no
+✓ no2
+✓ nox
+✓ nh3
+✓ co
+✓ so2
+✓ o3
+✓ benzene
+✓ toluene
+✓ xylene
+✓ aqi
+✓ aqi_bucket
+
+COLUMNS NOT INSERTED AND REASONS
+-------------------------------------------
+Column : city
+Reason : City name was replaced with city_id during transformation.
+
+Column : state
+Reason : State is obtained through city_master and state_master joins.
+
+Column : year
+Reason : Derived from observation_date during queries.
+
+Column : month
+Reason : Derived from observation_date during queries.
+
+Column : quarter
+Reason : Derived from observation_date during queries.
+
+Column : season
+Reason : Derived by joining the observation month with season_master.
+
+Column : latitude
+Reason : Coordinates belong in station_master.
+
+Column : longitude
+Reason : Coordinates belong in station_master.
+
+==================================================
+IMPORT COMPLETED
+==================================================
+Execution time : 25.60 seconds
+Rejected file : Not created because no rows were rejected
+Log file      : logs/cleaned_data_agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean_transformed_import.log

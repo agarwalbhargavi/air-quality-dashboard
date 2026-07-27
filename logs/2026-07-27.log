@@ -1,0 +1,313 @@
+[7/27/2026, 4:32:56 PM] [INFO] ========================================
+[7/27/2026, 4:32:56 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:32:56 PM] [INFO] ========================================
+[7/27/2026, 4:32:56 PM] [INFO] 
+[7/27/2026, 4:32:56 PM] [INFO] ========================================
+[7/27/2026, 4:32:56 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:32:56 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:32:56 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:32:56 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:32:56 PM] [INFO] Processing File : .DS_Store
+[7/27/2026, 4:32:56 PM] [INFO] --------------------------------
+[7/27/2026, 4:32:56 PM] [INFO] Validating Schema : SchemaA
+[7/27/2026, 4:32:56 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA/.DS_Store
+[7/27/2026, 4:32:56 PM] [ERROR] Schema Validation Failed
+[7/27/2026, 4:32:56 PM] [ERROR] Missing Columns : City, Date, PM2.5, PM10, NO, NO2, NOx, NH3, CO, SO2, O3, Benzene, Toluene, Xylene, AQI, AQI_Bucket
+[7/27/2026, 4:32:56 PM] [ERROR] ----------------------------------------
+[7/27/2026, 4:32:56 PM] [ERROR] Processing Failed
+[7/27/2026, 4:32:56 PM] [ERROR] Missing Columns : City, Date, PM2.5, PM10, NO, NO2, NOx, NH3, CO, SO2, O3, Benzene, Toluene, Xylene, AQI, AQI_Bucket
+[7/27/2026, 4:32:56 PM] [ERROR] File moved to rejected folder : /Users/bhargaviagarwal/Desktop/rejected_folder/agencyA/20260727_163256_.DS_Store
+[7/27/2026, 4:32:56 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:32:56 PM] [INFO] Processing File : 20260716_155607_pollution.csv
+[7/27/2026, 4:32:56 PM] [INFO] --------------------------------
+[7/27/2026, 4:32:56 PM] [INFO] Validating Schema : SchemaA
+[7/27/2026, 4:32:56 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA/20260716_155607_pollution.csv
+[7/27/2026, 4:32:56 PM] [INFO] Schema Validation Passed
+[7/27/2026, 4:32:58 PM] [ERROR] ----------------------------------------
+[7/27/2026, 4:32:58 PM] [ERROR] Processing Failed
+[7/27/2026, 4:32:58 PM] [ERROR] Unable to load city_master : Invalid path specified in request URL
+[7/27/2026, 4:32:58 PM] [ERROR] File moved to rejected folder : /Users/bhargaviagarwal/Desktop/rejected_folder/agencyA/20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:32:58 PM] [INFO] 
+[7/27/2026, 4:32:58 PM] [INFO] ========================================
+[7/27/2026, 4:32:58 PM] [INFO] Agency : AgencyB
+[7/27/2026, 4:32:58 PM] [INFO] Schema : SchemaB
+[7/27/2026, 4:32:58 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 4:32:58 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:32:58 PM] [INFO] Processing File : .DS_Store
+[7/27/2026, 4:32:58 PM] [INFO] --------------------------------
+[7/27/2026, 4:32:58 PM] [INFO] Validating Schema : SchemaB
+[7/27/2026, 4:32:58 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/.DS_Store
+[7/27/2026, 4:32:58 PM] [ERROR] Schema Validation Failed
+[7/27/2026, 4:32:58 PM] [ERROR] Missing Columns : city, station, pollutant_id, pollutant_avg, latitude, longitude, last_update
+[7/27/2026, 4:32:58 PM] [ERROR] ----------------------------------------
+[7/27/2026, 4:32:58 PM] [ERROR] Processing Failed
+[7/27/2026, 4:32:58 PM] [ERROR] Missing Columns : city, station, pollutant_id, pollutant_avg, latitude, longitude, last_update
+[7/27/2026, 4:32:58 PM] [ERROR] File moved to rejected folder : /Users/bhargaviagarwal/Desktop/rejected_folder/agencyB/20260727_163258_.DS_Store
+[7/27/2026, 4:32:58 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:32:58 PM] [INFO] Processing File : 20260716_155928_pollution1.csv
+[7/27/2026, 4:32:58 PM] [INFO] --------------------------------
+[7/27/2026, 4:32:58 PM] [INFO] Validating Schema : SchemaB
+[7/27/2026, 4:32:58 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/20260716_155928_pollution1.csv
+[7/27/2026, 4:32:58 PM] [INFO] Schema Validation Passed
+[7/27/2026, 4:32:58 PM] [ERROR] ----------------------------------------
+[7/27/2026, 4:32:58 PM] [ERROR] Processing Failed
+[7/27/2026, 4:32:58 PM] [ERROR] Unable to load state_master : Invalid path specified in request URL
+[7/27/2026, 4:32:58 PM] [ERROR] File moved to rejected folder : /Users/bhargaviagarwal/Desktop/rejected_folder/agencyB/20260727_163258_20260716_155928_pollution1.csv
+[7/27/2026, 4:32:58 PM] [INFO] 
+[7/27/2026, 4:32:58 PM] [INFO] ========================================
+[7/27/2026, 4:32:58 PM] [INFO] ETL Process Completed
+[7/27/2026, 4:32:58 PM] [INFO] ========================================
+[7/27/2026, 4:38:24 PM] [INFO] ========================================
+[7/27/2026, 4:38:24 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:38:24 PM] [INFO] ========================================
+[7/27/2026, 4:38:24 PM] [INFO] 
+[7/27/2026, 4:38:24 PM] [INFO] ========================================
+[7/27/2026, 4:38:24 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:38:24 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:38:24 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:38:24 PM] [INFO] No files found.
+[7/27/2026, 4:38:24 PM] [INFO] 
+[7/27/2026, 4:38:24 PM] [INFO] ========================================
+[7/27/2026, 4:38:24 PM] [INFO] Agency : AgencyB
+[7/27/2026, 4:38:24 PM] [INFO] Schema : SchemaB
+[7/27/2026, 4:38:24 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 4:38:24 PM] [INFO] No files found.
+[7/27/2026, 4:38:24 PM] [INFO] 
+[7/27/2026, 4:38:24 PM] [INFO] ========================================
+[7/27/2026, 4:38:24 PM] [INFO] ETL Process Completed
+[7/27/2026, 4:38:24 PM] [INFO] ========================================
+[7/27/2026, 4:40:40 PM] [INFO] ========================================
+[7/27/2026, 4:40:40 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:40:40 PM] [INFO] ========================================
+[7/27/2026, 4:40:40 PM] [INFO] 
+[7/27/2026, 4:40:40 PM] [INFO] ========================================
+[7/27/2026, 4:40:40 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:40:40 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:40:40 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:40:40 PM] [INFO] No files found.
+[7/27/2026, 4:40:40 PM] [INFO] 
+[7/27/2026, 4:40:40 PM] [INFO] ========================================
+[7/27/2026, 4:40:40 PM] [INFO] Agency : AgencyB
+[7/27/2026, 4:40:40 PM] [INFO] Schema : SchemaB
+[7/27/2026, 4:40:40 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 4:40:40 PM] [INFO] No files found.
+[7/27/2026, 4:40:40 PM] [INFO] 
+[7/27/2026, 4:40:40 PM] [INFO] ========================================
+[7/27/2026, 4:40:40 PM] [INFO] ETL Process Completed
+[7/27/2026, 4:40:40 PM] [INFO] ========================================
+[7/27/2026, 4:41:10 PM] [INFO] ========================================
+[7/27/2026, 4:41:10 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:41:10 PM] [INFO] ========================================
+[7/27/2026, 4:41:10 PM] [INFO] 
+[7/27/2026, 4:41:10 PM] [INFO] ========================================
+[7/27/2026, 4:41:10 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:41:10 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:41:10 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:41:10 PM] [INFO] No files found.
+[7/27/2026, 4:41:10 PM] [INFO] 
+[7/27/2026, 4:41:10 PM] [INFO] ========================================
+[7/27/2026, 4:41:10 PM] [INFO] Agency : AgencyB
+[7/27/2026, 4:41:10 PM] [INFO] Schema : SchemaB
+[7/27/2026, 4:41:10 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 4:41:10 PM] [INFO] No files found.
+[7/27/2026, 4:41:10 PM] [INFO] 
+[7/27/2026, 4:41:10 PM] [INFO] ========================================
+[7/27/2026, 4:41:10 PM] [INFO] ETL Process Completed
+[7/27/2026, 4:41:10 PM] [INFO] ========================================
+[7/27/2026, 4:42:16 PM] [INFO] ========================================
+[7/27/2026, 4:42:16 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:42:16 PM] [INFO] ========================================
+[7/27/2026, 4:42:16 PM] [INFO] 
+[7/27/2026, 4:42:16 PM] [INFO] ========================================
+[7/27/2026, 4:42:16 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:42:16 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:42:16 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:42:16 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:42:16 PM] [INFO] Processing File : 20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:42:16 PM] [INFO] --------------------------------
+[7/27/2026, 4:42:16 PM] [INFO] Validating Schema : SchemaA
+[7/27/2026, 4:42:16 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA/20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:42:16 PM] [INFO] Schema Validation Passed
+[7/27/2026, 4:42:17 PM] [ERROR] ----------------------------------------
+[7/27/2026, 4:42:17 PM] [ERROR] Processing Failed
+[7/27/2026, 4:42:17 PM] [ERROR] Unable to load city_master : Invalid path specified in request URL
+[7/27/2026, 4:42:17 PM] [ERROR] File moved to rejected folder : /Users/bhargaviagarwal/Desktop/rejected_folder/agencyA/20260727_164217_20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:42:17 PM] [INFO] 
+[7/27/2026, 4:42:17 PM] [INFO] ========================================
+[7/27/2026, 4:42:17 PM] [INFO] Agency : AgencyB
+[7/27/2026, 4:42:17 PM] [INFO] Schema : SchemaB
+[7/27/2026, 4:42:17 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 4:42:17 PM] [INFO] No files found.
+[7/27/2026, 4:42:17 PM] [INFO] 
+[7/27/2026, 4:42:17 PM] [INFO] ========================================
+[7/27/2026, 4:42:17 PM] [INFO] ETL Process Completed
+[7/27/2026, 4:42:17 PM] [INFO] ========================================
+[7/27/2026, 4:54:55 PM] [INFO] ========================================
+[7/27/2026, 4:54:55 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:54:55 PM] [INFO] ========================================
+[7/27/2026, 4:54:55 PM] [INFO] 
+[7/27/2026, 4:54:55 PM] [INFO] ========================================
+[7/27/2026, 4:54:55 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:54:55 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:54:55 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:54:55 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:54:55 PM] [INFO] Processing File : 20260727_164217_20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:54:55 PM] [INFO] --------------------------------
+[7/27/2026, 4:54:55 PM] [INFO] Validating Schema : SchemaA
+[7/27/2026, 4:54:55 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA/20260727_164217_20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:54:55 PM] [INFO] Schema Validation Passed
+[7/27/2026, 4:59:36 PM] [INFO] ========================================
+[7/27/2026, 4:59:36 PM] [INFO] Starting ETL Process...
+[7/27/2026, 4:59:36 PM] [INFO] ========================================
+[7/27/2026, 4:59:36 PM] [INFO] 
+[7/27/2026, 4:59:36 PM] [INFO] ========================================
+[7/27/2026, 4:59:36 PM] [INFO] Agency : AgencyA
+[7/27/2026, 4:59:36 PM] [INFO] Schema : SchemaA
+[7/27/2026, 4:59:36 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 4:59:36 PM] [INFO] ----------------------------------------
+[7/27/2026, 4:59:36 PM] [INFO] Processing File : 20260727_164217_20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:59:36 PM] [INFO] --------------------------------
+[7/27/2026, 4:59:36 PM] [INFO] Validating Schema : SchemaA
+[7/27/2026, 4:59:36 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA/20260727_164217_20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 4:59:36 PM] [INFO] Schema Validation Passed
+[7/27/2026, 5:00:04 PM] [INFO] File Archived Successfully
+[7/27/2026, 5:00:04 PM] [INFO] Archived To : /Users/bhargaviagarwal/Desktop/archive_folder/AgencyA/20260727_170004_20260727_164217_20260727_163258_20260716_155607_pollution.csv
+[7/27/2026, 5:00:04 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:00:04 PM] [INFO] File Processed Successfully
+[7/27/2026, 5:00:04 PM] [INFO] Clean File       : cleaned_data/agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean.csv
+[7/27/2026, 5:00:04 PM] [INFO] Transformed File : transformed_data/cleaned_data_agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean_transformed.csv
+[7/27/2026, 5:00:04 PM] [INFO] Rows Inserted    : 23811
+[7/27/2026, 5:00:04 PM] [INFO] 
+[7/27/2026, 5:00:04 PM] [INFO] ========================================
+[7/27/2026, 5:00:04 PM] [INFO] Agency : AgencyB
+[7/27/2026, 5:00:04 PM] [INFO] Schema : SchemaB
+[7/27/2026, 5:00:04 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 5:00:04 PM] [INFO] No files found.
+[7/27/2026, 5:00:04 PM] [INFO] 
+[7/27/2026, 5:00:04 PM] [INFO] ========================================
+[7/27/2026, 5:00:04 PM] [INFO] ETL Process Completed
+[7/27/2026, 5:00:04 PM] [INFO] ========================================
+[7/27/2026, 5:01:11 PM] [INFO] ========================================
+[7/27/2026, 5:01:11 PM] [INFO] Starting ETL Process...
+[7/27/2026, 5:01:11 PM] [INFO] ========================================
+[7/27/2026, 5:01:11 PM] [INFO] 
+[7/27/2026, 5:01:11 PM] [INFO] ========================================
+[7/27/2026, 5:01:11 PM] [INFO] Agency : AgencyA
+[7/27/2026, 5:01:11 PM] [INFO] Schema : SchemaA
+[7/27/2026, 5:01:11 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 5:01:11 PM] [INFO] No files found.
+[7/27/2026, 5:01:11 PM] [INFO] 
+[7/27/2026, 5:01:11 PM] [INFO] ========================================
+[7/27/2026, 5:01:11 PM] [INFO] Agency : AgencyB
+[7/27/2026, 5:01:11 PM] [INFO] Schema : SchemaB
+[7/27/2026, 5:01:11 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 5:01:11 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:01:11 PM] [INFO] Processing File : 20260721_181508_20260716_155928_pollution1.csv
+[7/27/2026, 5:01:11 PM] [INFO] --------------------------------
+[7/27/2026, 5:01:11 PM] [INFO] Validating Schema : SchemaB
+[7/27/2026, 5:01:11 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/20260721_181508_20260716_155928_pollution1.csv
+[7/27/2026, 5:01:11 PM] [INFO] Schema Validation Passed
+[7/27/2026, 5:01:22 PM] [INFO] File Archived Successfully
+[7/27/2026, 5:01:22 PM] [INFO] Archived To : /Users/bhargaviagarwal/Desktop/archive_folder/AgencyB/20260727_170122_20260721_181508_20260716_155928_pollution1.csv
+[7/27/2026, 5:01:22 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:01:22 PM] [INFO] File Processed Successfully
+[7/27/2026, 5:01:22 PM] [INFO] Clean File       : cleaned_data/agencyB_20260721_181508_20260716_155928_pollution1_clean.csv
+[7/27/2026, 5:01:22 PM] [INFO] Transformed File : transformed_data/cleaned_data_agencyB_20260721_181508_20260716_155928_pollution1_clean_transformed.csv
+[7/27/2026, 5:01:22 PM] [INFO] Rows Inserted    : 0
+[7/27/2026, 5:01:22 PM] [INFO] 
+[7/27/2026, 5:01:22 PM] [INFO] ========================================
+[7/27/2026, 5:01:22 PM] [INFO] ETL Process Completed
+[7/27/2026, 5:01:22 PM] [INFO] ========================================
+[7/27/2026, 5:18:41 PM] [INFO] ========================================
+[7/27/2026, 5:18:41 PM] [INFO] Starting ETL Process...
+[7/27/2026, 5:18:41 PM] [INFO] ========================================
+[7/27/2026, 5:18:41 PM] [INFO] 
+[7/27/2026, 5:18:41 PM] [INFO] ========================================
+[7/27/2026, 5:18:41 PM] [INFO] Agency : AgencyA
+[7/27/2026, 5:18:41 PM] [INFO] Schema : SchemaA
+[7/27/2026, 5:18:41 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 5:18:41 PM] [INFO] No files found.
+[7/27/2026, 5:18:41 PM] [INFO] 
+[7/27/2026, 5:18:41 PM] [INFO] ========================================
+[7/27/2026, 5:18:41 PM] [INFO] Agency : AgencyB
+[7/27/2026, 5:18:41 PM] [INFO] Schema : SchemaB
+[7/27/2026, 5:18:41 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 5:18:41 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:18:41 PM] [INFO] Processing File : 20260727_170122_20260721_181508_20260716_155928_pollution1.csv
+[7/27/2026, 5:18:41 PM] [INFO] --------------------------------
+[7/27/2026, 5:18:41 PM] [INFO] Validating Schema : SchemaB
+[7/27/2026, 5:18:41 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/20260727_170122_20260721_181508_20260716_155928_pollution1.csv
+[7/27/2026, 5:18:41 PM] [INFO] Schema Validation Passed
+[7/27/2026, 5:18:46 PM] [INFO] File Archived Successfully
+[7/27/2026, 5:18:46 PM] [INFO] Archived To : /Users/bhargaviagarwal/Desktop/archive_folder/AgencyB/20260727_171846_20260727_170122_20260721_181508_20260716_155928_pollution1.csv
+[7/27/2026, 5:18:46 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:18:46 PM] [INFO] File Processed Successfully
+[7/27/2026, 5:18:46 PM] [INFO] Clean File       : cleaned_data/agencyB_20260727_170122_20260721_181508_20260716_155928_pollution1_clean.csv
+[7/27/2026, 5:18:46 PM] [INFO] Transformed File : transformed_data/cleaned_data_agencyB_20260727_170122_20260721_181508_20260716_155928_pollution1_clean_transformed.csv
+[7/27/2026, 5:18:46 PM] [INFO] Rows Inserted    : 1785
+[7/27/2026, 5:18:46 PM] [INFO] 
+[7/27/2026, 5:18:46 PM] [INFO] ========================================
+[7/27/2026, 5:18:46 PM] [INFO] ETL Process Completed
+[7/27/2026, 5:18:46 PM] [INFO] ========================================
+[7/27/2026, 5:26:22 PM] [INFO] ========================================
+[7/27/2026, 5:26:22 PM] [INFO] Starting ETL Process...
+[7/27/2026, 5:26:22 PM] [INFO] ========================================
+[7/27/2026, 5:26:22 PM] [INFO] 
+[7/27/2026, 5:26:22 PM] [INFO] ========================================
+[7/27/2026, 5:26:22 PM] [INFO] Agency : AgencyA
+[7/27/2026, 5:26:22 PM] [INFO] Schema : SchemaA
+[7/27/2026, 5:26:22 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 5:26:22 PM] [INFO] No files found.
+[7/27/2026, 5:26:22 PM] [INFO] 
+[7/27/2026, 5:26:22 PM] [INFO] ========================================
+[7/27/2026, 5:26:22 PM] [INFO] Agency : AgencyB
+[7/27/2026, 5:26:22 PM] [INFO] Schema : SchemaB
+[7/27/2026, 5:26:22 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 5:26:22 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:26:22 PM] [INFO] Processing File : 20260716_155928_pollution1.csv
+[7/27/2026, 5:26:22 PM] [INFO] --------------------------------
+[7/27/2026, 5:26:22 PM] [INFO] Validating Schema : SchemaB
+[7/27/2026, 5:26:22 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/20260716_155928_pollution1.csv
+[7/27/2026, 5:26:22 PM] [INFO] Schema Validation Passed
+[7/27/2026, 5:26:25 PM] [INFO] File Archived Successfully
+[7/27/2026, 5:26:25 PM] [INFO] Archived To : /Users/bhargaviagarwal/Desktop/archive_folder/AgencyB/20260727_172625_20260716_155928_pollution1.csv
+[7/27/2026, 5:26:25 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:26:25 PM] [INFO] File Processed Successfully
+[7/27/2026, 5:26:25 PM] [INFO] Clean File       : cleaned_data/agencyB_20260716_155928_pollution1_clean.csv
+[7/27/2026, 5:26:25 PM] [INFO] Transformed File : transformed_data/cleaned_data_agencyB_20260716_155928_pollution1_clean_transformed.csv
+[7/27/2026, 5:26:25 PM] [INFO] Rows Inserted    : 7
+[7/27/2026, 5:26:25 PM] [INFO] 
+[7/27/2026, 5:26:25 PM] [INFO] ========================================
+[7/27/2026, 5:26:25 PM] [INFO] ETL Process Completed
+[7/27/2026, 5:26:25 PM] [INFO] ========================================
+[7/27/2026, 5:39:30 PM] [INFO] ========================================
+[7/27/2026, 5:39:30 PM] [INFO] Starting ETL Process...
+[7/27/2026, 5:39:30 PM] [INFO] ========================================
+[7/27/2026, 5:39:30 PM] [INFO] 
+[7/27/2026, 5:39:30 PM] [INFO] ========================================
+[7/27/2026, 5:39:30 PM] [INFO] Agency : AgencyA
+[7/27/2026, 5:39:30 PM] [INFO] Schema : SchemaA
+[7/27/2026, 5:39:30 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/27/2026, 5:39:30 PM] [INFO] No files found.
+[7/27/2026, 5:39:30 PM] [INFO] 
+[7/27/2026, 5:39:30 PM] [INFO] ========================================
+[7/27/2026, 5:39:30 PM] [INFO] Agency : AgencyB
+[7/27/2026, 5:39:30 PM] [INFO] Schema : SchemaB
+[7/27/2026, 5:39:30 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/27/2026, 5:39:30 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:39:30 PM] [INFO] Processing File : pollution_reject.csv
+[7/27/2026, 5:39:30 PM] [INFO] --------------------------------
+[7/27/2026, 5:39:30 PM] [INFO] Validating Schema : SchemaB
+[7/27/2026, 5:39:30 PM] [INFO] File : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB/pollution_reject.csv
+[7/27/2026, 5:39:30 PM] [INFO] Schema Validation Passed
+[7/27/2026, 5:39:34 PM] [INFO] File Archived Successfully
+[7/27/2026, 5:39:34 PM] [INFO] Archived To : /Users/bhargaviagarwal/Desktop/archive_folder/AgencyB/20260727_173934_pollution_reject.csv
+[7/27/2026, 5:39:34 PM] [INFO] ----------------------------------------
+[7/27/2026, 5:39:34 PM] [INFO] File Processed Successfully
+[7/27/2026, 5:39:34 PM] [INFO] Clean File       : cleaned_data/agencyB_pollution_reject_clean.csv
+[7/27/2026, 5:39:34 PM] [INFO] Transformed File : transformed_data/cleaned_data_agencyB_pollution_reject_clean_transformed.csv
+[7/27/2026, 5:39:34 PM] [INFO] Rows Inserted    : 0
+[7/27/2026, 5:39:34 PM] [INFO] 
+[7/27/2026, 5:39:34 PM] [INFO] ========================================
+[7/27/2026, 5:39:34 PM] [INFO] ETL Process Completed
+[7/27/2026, 5:39:34 PM] [INFO] ========================================

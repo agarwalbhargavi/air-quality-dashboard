@@ -3,224 +3,1263 @@ const path = require("path");
 const csv = require("csv-parser");
 const { createObjectCsvWriter } = require("csv-writer");
 
-function getSeason(month) {
+const supabase = require("../config/supabaseClient");
 
-    if(month === 12 || month === 1 || month === 2)
-        return "Winter";
+/*
+=========================================================
+TRANSFORM SCHEMA B
 
-    if(month >= 3 && month <= 5)
-        return "Summer";
+Input
+Cleaned Station Pollution CSV
 
-    if(month >= 6 && month <= 9)
-        return "Monsoon";
+Output
+Database Ready CSV
 
-    return "Post-Monsoon";
+Responsibilities
+
+✓ Resolve state → state_id
+✓ Resolve city → city_id
+✓ Resolve station → station_id
+✓ Create station if not present
+✓ Produce transformed CSV
+✓ Generate logs
+
+=========================================================
+*/
+
+const OUTPUT_FOLDER="./transformed_data";
+const REJECT_FOLDER="./rejected_data";
+const LOG_FOLDER="./logs";
+
+/*
+=========================================================
+CREATE FOLDERS
+=========================================================
+*/
+
+function createFolders(){
+
+    [OUTPUT_FOLDER,REJECT_FOLDER,LOG_FOLDER]
+
+    .forEach(folder=>{
+
+        if(!fs.existsSync(folder)){
+
+            fs.mkdirSync(folder,{recursive:true});
+
+        }
+
+    });
+
 }
+
+/*
+=========================================================
+LOGGER
+=========================================================
+*/
+
+let logMessages=[];
+
+function log(message=""){
+
+    console.log(message);
+
+    logMessages.push(message);
+
+}
+
+function saveLog(logFile){
+
+    fs.writeFileSync(
+
+        logFile,
+
+        logMessages.join("\n"),
+
+        "utf8"
+
+    );
+
+}
+
+/*
+=========================================================
+STATISTICS
+=========================================================
+*/
+
+function initializeStatistics(){
+
+    return{
+
+        rowsRead:0,
+
+        transformedRows:0,
+
+        rejectedRows:0,
+
+        exactStateMatches:0,
+
+        exactCityMatches:0,
+
+        aliasMatches:0,
+
+        existingStations:0,
+
+        newStations:0,
+
+        unknownStates:0,
+
+        unknownCities:0,
+
+        rejectedReasons:{},
+
+        startTime:Date.now()
+
+    };
+
+}
+
+function increment(object,key){
+
+    object[key]=(object[key]||0)+1;
+
+}
+
+/*
+=========================================================
+NORMALIZE STRING
+=========================================================
+*/
+
+function normalize(value){
+
+    if(value===undefined || value===null){
+
+        return "";
+
+    }
+
+    return String(value)
+
+        .trim()
+
+        .toLowerCase()
+
+        .replace(/\s+/g," ");
+
+}
+
+/*
+=========================================================
+LOAD STATE MASTER
+
+Map
+
+"karnataka"
+
+↓
+
+{
+
+state_id:3
+
+}
+
+=========================================================
+*/
+
+async function loadStateMaster(){
+
+    const {data,error}=await supabase
+
+        .from("state_master")
+
+        .select("state_id,state_name");
+
+    if(error){
+
+        throw new Error(
+
+            "Unable to load state_master : "
+
+            +error.message
+
+        );
+
+    }
+
+    const stateMap=new Map();
+
+    data.forEach(state=>{
+
+        stateMap.set(
+
+            normalize(state.state_name),
+
+            state.state_id
+
+        );
+
+    });
+
+    return stateMap;
+
+}
+
+/*
+=========================================================
+LOAD CITY MASTER
+
+Map
+
+"karnataka|bengaluru"
+
+↓
+
+{
+
+city_id
+
+}
+
+=========================================================
+*/
+
+async function loadCityMaster(){
+
+    const {data,error}=await supabase
+
+        .from("city_master")
+
+        .select(`
+            city_id,
+            city_name,
+            state_master(
+                state_name
+            )
+        `);
+
+    if(error){
+
+        throw new Error(
+
+            "Unable to load city_master : "
+
+            +error.message
+
+        );
+
+    }
+
+    const cityMap=new Map();
+
+    data.forEach(city=>{
+
+        const stateName=
+
+            city.state_master?.state_name;
+
+        const key=
+
+            normalize(stateName)
+
+            +"|"+
+
+            normalize(city.city_name);
+
+        cityMap.set(
+
+            key,
+
+            city.city_id
+
+        );
+
+    });
+
+    return cityMap;
+
+}
+
+/*
+=========================================================
+LOAD STATION MASTER
+
+Map
+
+city_id|station
+
+↓
+
+station_id
+
+=========================================================
+*/
+
+async function loadStationMaster(){
+
+    const {data,error}=await supabase
+
+        .from("station_master")
+
+        .select(
+
+            "station_id,station_name,city_id"
+
+        );
+
+    if(error){
+
+        throw new Error(
+
+            "Unable to load station_master : "
+
+            +error.message
+
+        );
+
+    }
+
+    const stationMap=new Map();
+
+    data.forEach(station=>{
+
+        const key=
+
+            station.city_id
+
+            +"|"+
+
+            normalize(station.station_name);
+
+        stationMap.set(
+
+            key,
+
+            station.station_id
+
+        );
+
+    });
+
+    return stationMap;
+
+}
+
+/*
+=========================================================
+LOAD CITY ANOMALY
+
+Example
+
+Bombay
+
+↓
+
+Mumbai
+
+=========================================================
+*/
+
+async function loadCityAnomaly(){
+
+    const {data,error}=await supabase
+
+        .from("city_anomaly")
+
+        .select(
+
+            "source_city_name,canonical_city_name"
+
+        );
+
+    if(error){
+
+        throw new Error(
+
+            "Unable to load city_anomaly : "
+
+            +error.message
+
+        );
+
+    }
+
+    const anomalyMap=new Map();
+
+    data.forEach(record=>{
+
+        anomalyMap.set(
+
+            normalize(record.source_city_name),
+
+            normalize(record.canonical_city_name)
+
+        );
+
+    });
+
+    return anomalyMap;
+
+}
+
+/*
+=========================================================
+RESOLVE STATE
+=========================================================
+*/
+
+function resolveState(
+
+    state,
+
+    stateMap,
+
+    statistics
+
+){
+
+    const stateId=
+
+        stateMap.get(
+
+            normalize(state)
+
+        );
+
+    if(!stateId){
+
+        statistics.unknownStates++;
+
+        increment(
+
+            statistics.rejectedReasons,
+
+            "Unknown State"
+
+        );
+
+        return{
+
+            success:false,
+
+            reason:"Unknown State"
+
+        };
+
+    }
+
+    statistics.exactStateMatches++;
+
+    return{
+
+        success:true,
+
+        state_id:stateId
+
+    };
+
+}
+/*
+=========================================================
+RESOLVE CITY
+=========================================================
+*/
+
+function resolveCity(
+
+    state,
+    city,
+    cityMap,
+    anomalyMap,
+    statistics
+
+){
+
+    let cityName = normalize(city);
+
+    const alias = anomalyMap.get(cityName);
+
+    if(alias){
+
+        cityName = alias;
+
+        statistics.aliasMatches++;
+
+    }
+
+    const key =
+
+        normalize(state)
+
+        +"|"+
+
+        cityName;
+
+    const cityId = cityMap.get(key);
+
+    if(!cityId){
+
+        statistics.unknownCities++;
+
+        increment(
+
+            statistics.rejectedReasons,
+
+            "Unknown City"
+
+        );
+
+        return{
+
+            success:false,
+
+            reason:"Unknown City"
+
+        };
+
+    }
+
+    statistics.exactCityMatches++;
+
+    return{
+
+        success:true,
+
+        city_id:cityId
+
+    };
+
+}
+
+/*
+=========================================================
+RESOLVE STATION
+=========================================================
+*/
+
+function resolveStation(
+
+    cityId,
+    station,
+    stationMap
+
+){
+
+    const key =
+
+        cityId
+
+        +"|"+
+
+        normalize(station);
+
+    const stationId=
+
+        stationMap.get(key);
+
+    if(!stationId){
+
+        return{
+
+            success:false
+
+        };
+
+    }
+
+    return{
+
+        success:true,
+
+        station_id:stationId
+
+    };
+
+}
+
+/*
+=========================================================
+CREATE NEW STATION
+=========================================================
+*/
+
+async function createStationIfMissing(
+
+    row,
+
+    cityId,
+
+    stationMap,
+
+    statistics
+
+){
+
+    const {data,error}=await supabase
+
+        .from("station_master")
+
+        .insert({
+
+            city_id:cityId,
+
+            station_name:row.station,
+
+            latitude:Number(row.latitude),
+
+            longitude:Number(row.longitude)
+
+        })
+
+        .select("station_id")
+
+        .single();
+
+    if(error){
+
+        increment(
+
+            statistics.rejectedReasons,
+
+            "Station Creation Failed"
+
+        );
+
+        return{
+
+            success:false,
+
+            reason:error.message
+
+        };
+
+    }
+
+    const key=
+
+        cityId
+
+        +"|"+
+
+        normalize(row.station);
+
+    stationMap.set(
+
+        key,
+
+        data.station_id
+
+    );
+
+    statistics.newStations++;
+
+    return{
+
+        success:true,
+
+        station_id:data.station_id
+
+    };
+
+}
+
+/*
+=========================================================
+MAIN TRANSFORMATION
+=========================================================
+*/
 
 async function transformSchemaB(inputFile){
 
+    createFolders();
+
+    logMessages=[];
+
+    const statistics=
+
+        initializeStatistics();
+
+    const transformedRows=[];
+
+    const rejectedRows=[];
+
+    const agencyFolder=
+
+        path.basename(
+
+            path.dirname(inputFile)
+
+        );
+
+    const fileName=
+
+        path.basename(
+
+            inputFile,
+
+            ".csv"
+
+        );
+
+    const outputFile=path.join(
+
+        OUTPUT_FOLDER,
+
+        `${agencyFolder}_${fileName}_transformed.csv`
+
+    );
+
+    const rejectedFile=path.join(
+
+        REJECT_FOLDER,
+
+        `${agencyFolder}_${fileName}_transform_rejected.csv`
+
+    );
+
+    const logFile=path.join(
+
+        LOG_FOLDER,
+
+        `${agencyFolder}_${fileName}_transform.log`
+
+    );
+
+    const stateMap=
+
+        await loadStateMaster();
+
+    const cityMap=
+
+        await loadCityMaster();
+
+    const stationMap=
+
+        await loadStationMaster();
+
+    const anomalyMap=
+
+        await loadCityAnomaly();
+
+    log("==================================================");
+    log("TRANSFORM SCHEMA B");
+    log("==================================================");
+    log("");
+
     return new Promise((resolve,reject)=>{
-
-        const outputDir="./transformed_data";
-
-        if(!fs.existsSync(outputDir)){
-            fs.mkdirSync(outputDir);
-        }
-
-        const agencyFolder = path.basename(path.dirname(inputFile));
-
-const originalName = path.basename(inputFile)
-    .replace("_clean", "");
-
-const outputFile = path.join(
-    outputDir,
-    `${agencyFolder}_${originalName.replace(".csv","_transformed.csv")}`
-);
-
-        const grouped={};
 
         fs.createReadStream(inputFile)
 
         .pipe(csv())
 
-        .on("data",(row)=>{
+        .on("data",async(row)=>{
 
-            const key =
-                row.city + "|" +
-                row.station + "|" +
-                row.last_update;
+            statistics.rowsRead++;
 
-            if(!grouped[key]){
+            /*
+            -----------------------------------------
+            Resolve State
+            -----------------------------------------
+            */
 
-                const date = new Date(row.last_update);
+            const stateResult=
 
-                const year = date.getFullYear();
+                resolveState(
 
-                const month = date.getMonth()+1;
+                    row.state,
 
-                const quarter = Math.ceil(month/3);
+                    stateMap,
 
-                const season = getSeason(month);
+                    statistics
 
-                grouped[key]={
+                );
 
-                    city:row.city,
+            if(!stateResult.success){
 
-                    state:row.state,
+                statistics.rejectedRows++;
 
-                    station:row.station,
+                rejectedRows.push({
 
-                    latitude:row.latitude,
+                    row_number:statistics.rowsRead,
 
-                    longitude:row.longitude,
+                    reason:stateResult.reason,
 
-                    pollution_date:row.last_update,
+                    original_record:
 
-                    year:year,
+                        JSON.stringify(row)
 
-                    month:month,
+                });
 
-                    quarter:quarter,
-
-                    season:season,
-
-                    pm25:"",
-
-                    pm10:"",
-
-                    no:"",
-
-                    no2:"",
-
-                    nox:"",
-
-                    nh3:"",
-
-                    co:"",
-
-                    so2:"",
-
-                    o3:"",
-
-                    benzene:"",
-
-                    toluene:"",
-
-                    xylene:"",
-
-                    aqi:"",
-
-                    aqi_bucket:"",
-
-                    source:"Realtime"
-
-                };
+                return;
 
             }
 
-            switch(row.pollutant_id){
+            /*
+            -----------------------------------------
+            Resolve City
+            -----------------------------------------
+            */
 
-                case "PM2.5":
-                    grouped[key].pm25=row.pollutant_avg;
-                    break;
+            const cityResult=
 
-                case "PM10":
-                    grouped[key].pm10=row.pollutant_avg;
-                    break;
+                resolveCity(
 
-                case "CO":
-                    grouped[key].co=row.pollutant_avg;
-                    break;
+                    row.state,
 
-                case "NO2":
-                    grouped[key].no2=row.pollutant_avg;
-                    break;
+                    row.city,
 
-                case "SO2":
-                    grouped[key].so2=row.pollutant_avg;
-                    break;
+                    cityMap,
 
-                case "NH3":
-                    grouped[key].nh3=row.pollutant_avg;
-                    break;
+                    anomalyMap,
 
-                case "OZONE":
-                    grouped[key].o3=row.pollutant_avg;
-                    break;
+                    statistics
+
+                );
+
+            if(!cityResult.success){
+
+                statistics.rejectedRows++;
+
+                rejectedRows.push({
+
+                    row_number:statistics.rowsRead,
+
+                    reason:cityResult.reason,
+
+                    original_record:
+
+                        JSON.stringify(row)
+
+                });
+
+                return;
 
             }
+
+            /*
+            -----------------------------------------
+            Resolve Station
+            -----------------------------------------
+            */
+
+            let stationResult=
+
+                resolveStation(
+
+                    cityResult.city_id,
+
+                    row.station,
+
+                    stationMap
+
+                );
+
+            if(stationResult.success){
+
+                statistics.existingStations++;
+
+            }
+
+            /*
+            -----------------------------------------
+            Create Station
+            -----------------------------------------
+            */
+
+            if(!stationResult.success){
+
+                stationResult=
+
+                    await createStationIfMissing(
+
+                        row,
+
+                        cityResult.city_id,
+
+                        stationMap,
+
+                        statistics
+
+                    );
+
+                if(!stationResult.success){
+
+                    statistics.rejectedRows++;
+
+                    rejectedRows.push({
+
+                        row_number:
+
+                            statistics.rowsRead,
+
+                        reason:
+
+                            stationResult.reason,
+
+                        original_record:
+
+                            JSON.stringify(row)
+
+                    });
+
+                    return;
+
+                }
+
+            }
+
+            /*
+            -----------------------------------------
+            Database Ready Row
+            -----------------------------------------
+            */
+
+            transformedRows.push({
+
+                station_id:
+
+                    stationResult.station_id,
+
+                reading_timestamp:
+
+                    row.last_update,
+
+                pollutant_id:
+
+                    row.pollutant_id,
+
+                pollutant_min:
+
+                    row.pollutant_min,
+
+                pollutant_avg:
+
+                    row.pollutant_avg,
+
+                pollutant_max:
+
+                    row.pollutant_max
+
+            });
+
+            statistics.transformedRows++;
 
         })
+                /*
+        =================================================
+        END OF CSV READING
+        =================================================
+        */
 
-        .on("end",async()=>{
+        .on("end", async () => {
 
-            try{
+            try {
 
-                const rows = Object.values(grouped);
+                /*
+                =========================================
+                WRITE TRANSFORMED CSV
+                =========================================
+                */
 
                 const writer = createObjectCsvWriter({
 
-                    path:outputFile,
+                    path: outputFile,
 
-                    header:[
+                    header: [
 
-                        { id:"city",title:"city"},
-                        { id:"state",title:"state"},
-                        { id:"station",title:"station"},
-                        { id:"latitude",title:"latitude"},
-                        { id:"longitude",title:"longitude"},
-                        { id:"pollution_date",title:"pollution_date"},
-                        { id:"year",title:"year"},
-                        { id:"month",title:"month"},
-                        { id:"quarter",title:"quarter"},
-                        { id:"season",title:"season"},
-                        { id:"pm25",title:"pm25"},
-                        { id:"pm10",title:"pm10"},
-                        { id:"no",title:"no"},
-                        { id:"no2",title:"no2"},
-                        { id:"nox",title:"nox"},
-                        { id:"nh3",title:"nh3"},
-                        { id:"co",title:"co"},
-                        { id:"so2",title:"so2"},
-                        { id:"o3",title:"o3"},
-                        { id:"benzene",title:"benzene"},
-                        { id:"toluene",title:"toluene"},
-                        { id:"xylene",title:"xylene"},
-                        { id:"aqi",title:"aqi"},
-                        { id:"aqi_bucket",title:"aqi_bucket"},
-                        { id:"source",title:"source"}
+                        {
+                            id: "station_id",
+                            title: "station_id"
+                        },
+
+                        {
+                            id: "reading_timestamp",
+                            title: "reading_timestamp"
+                        },
+
+                        {
+                            id: "pollutant_id",
+                            title: "pollutant_id"
+                        },
+
+                        {
+                            id: "pollutant_min",
+                            title: "pollutant_min"
+                        },
+
+                        {
+                            id: "pollutant_avg",
+                            title: "pollutant_avg"
+                        },
+
+                        {
+                            id: "pollutant_max",
+                            title: "pollutant_max"
+                        }
 
                     ]
 
                 });
 
-                await writer.writeRecords(rows);
+                await writer.writeRecords(transformedRows);
 
-                console.log("--------------------------------");
+                /*
+                =========================================
+                WRITE REJECTED CSV
+                =========================================
+                */
 
-                console.log("Schema B Transformation Completed");
+                if(rejectedRows.length>0){
 
-                console.log("Rows Written :",rows.length);
+                    const rejectedWriter=createObjectCsvWriter({
 
-                console.log("Output :",outputFile);
+                        path:rejectedFile,
 
-                resolve(outputFile);
+                        header:[
+
+                            {
+                                id:"row_number",
+                                title:"row_number"
+                            },
+
+                            {
+                                id:"reason",
+                                title:"reason"
+                            },
+
+                            {
+                                id:"original_record",
+                                title:"original_record"
+                            }
+
+                        ]
+
+                    });
+
+                    await rejectedWriter.writeRecords(rejectedRows);
+
+                }
+
+                /*
+                =========================================
+                SUMMARY
+                =========================================
+                */
+
+                log("");
+                log("==================================================");
+                log("TRANSFORMATION SUMMARY");
+                log("==================================================");
+                log("");
+
+                log(`Rows Read              : ${statistics.rowsRead}`);
+                log(`Rows Transformed       : ${statistics.transformedRows}`);
+                log(`Rows Rejected          : ${statistics.rejectedRows}`);
+                log("");
+
+                log(`Exact State Matches    : ${statistics.exactStateMatches}`);
+                log(`Exact City Matches     : ${statistics.exactCityMatches}`);
+                log(`Alias Matches          : ${statistics.aliasMatches}`);
+                log("");
+
+                log(`Existing Stations      : ${statistics.existingStations}`);
+                log(`New Stations Created   : ${statistics.newStations}`);
+                log("");
+
+                log(`Unknown States         : ${statistics.unknownStates}`);
+                log(`Unknown Cities         : ${statistics.unknownCities}`);
+                log("");
+
+                /*
+                =========================================
+                REJECTION SUMMARY
+                =========================================
+                */
+
+                log("Rejected Reasons");
+                log("--------------------------------");
+
+                if(
+                    Object.keys(statistics.rejectedReasons).length===0
+                ){
+
+                    log("No rejected rows.");
+
+                }
+
+                else{
+
+                    Object.entries(
+
+                        statistics.rejectedReasons
+
+                    )
+
+                    .forEach(([reason,count])=>{
+
+                        log(`${reason} : ${count}`);
+
+                    });
+
+                }
+
+                log("");
+
+                /*
+                =========================================
+                COLUMN MAPPING
+                =========================================
+                */
+
+                log("Database Mapping");
+                log("--------------------------------");
+
+                log("station            -> station_id");
+                log("last_update        -> reading_timestamp");
+                log("pollutant_id       -> pollutant_id");
+                log("pollutant_min      -> pollutant_min");
+                log("pollutant_avg      -> pollutant_avg");
+                log("pollutant_max      -> pollutant_max");
+
+                log("");
+
+                /*
+                =========================================
+                COLUMNS NOT STORED
+                =========================================
+                */
+
+                log("Columns Not Stored");
+                log("--------------------------------");
+
+                log("country");
+                log("Reason : Available through state hierarchy.");
+                log("");
+
+                log("state");
+                log("Reason : Replaced by state_id via city_master.");
+                log("");
+
+                log("city");
+                log("Reason : Replaced by city_id.");
+                log("");
+
+                log("station");
+                log("Reason : Replaced by station_id.");
+                log("");
+
+                log("latitude");
+                log("Reason : Stored in station_master.");
+                log("");
+
+                log("longitude");
+                log("Reason : Stored in station_master.");
+                log("");
+
+                log("year");
+                log("Reason : Derived from reading_timestamp.");
+                log("");
+
+                log("month");
+                log("Reason : Derived from reading_timestamp.");
+                log("");
+
+                log("quarter");
+                log("Reason : Derived from reading_timestamp.");
+                log("");
+
+                log("season");
+                log("Reason : Derived using season_master.");
+                log("");
+
+                /*
+                =========================================
+                EXECUTION DETAILS
+                =========================================
+                */
+
+                const executionTime=(
+
+                    (Date.now()-statistics.startTime)/1000
+
+                ).toFixed(2);
+
+                log("==================================================");
+                log("TRANSFORMATION COMPLETED");
+                log("==================================================");
+                log("");
+
+                log(`Execution Time : ${executionTime} seconds`);
+                log(`Output File    : ${outputFile}`);
+
+                if(rejectedRows.length>0){
+
+                    log(`Rejected File  : ${rejectedFile}`);
+
+                }
+
+                else{
+
+                    log("Rejected File  : Not Created");
+
+                }
+
+                log(`Log File       : ${logFile}`);
+
+                saveLog(logFile);
+
+                resolve({
+
+                    transformedFile:outputFile,
+
+                    rejectedFile:
+
+                        rejectedRows.length>0
+
+                        ? rejectedFile
+
+                        : null,
+
+                    logFile,
+
+                    statistics
+
+                });
 
             }
 
-            catch(err){
+            catch(error){
 
-                reject(err);
+                log("");
+                log("==================================================");
+                log("TRANSFORMATION FAILED");
+                log("==================================================");
+                log(error.message);
+
+                try{
+
+                    saveLog(logFile);
+
+                }
+
+                catch(e){
+
+                    console.error(e.message);
+
+                }
+
+                reject(error);
 
             }
 
         })
 
-        .on("error",(err)=>{
+        .on("error",(error)=>{
 
-            console.error("Transformation Failed");
-
-            reject(err);
+            reject(error);
 
         });
 

@@ -1,0 +1,57 @@
+==================================================
+TRANSFORMATION STARTED
+==================================================
+
+Input File      : cleaned_data/agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean.csv
+Output File     : transformed_data/cleaned_data_agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean_transformed.csv
+Rejected File   : rejected_data/cleaned_data_agencyA_20260727_164217_20260727_163258_20260716_155607_pollution_clean_transform_rejected.csv
+
+Detected Columns
+--------------------------------
+city
+observation_date
+pm25
+pm10
+no
+no2
+nox
+nh3
+co
+so2
+o3
+benzene
+toluene
+xylene
+aqi
+aqi_bucket
+
+
+==================================================
+TRANSFORMATION SUMMARY
+==================================================
+Rows Read           : 29531
+Rows Transformed    : 23811
+Rows Rejected       : 5720
+Exact Matches       : 20123
+Alias Matches       : 3688
+Unknown Cities      : 5720
+Ambiguous Cities    : 0
+
+Rejected Reasons
+--------------------------------
+Unknown City : 5720
+
+Database Mapping
+--------------------------------
+city              -> city_id
+observation_date  -> observation_date
+All pollutant columns retained
+City removed after mapping
+
+Columns Not Stored
+--------------------------------
+city
+Reason : Replaced with city_id
+
+
+Execution Time : 2.05 seconds

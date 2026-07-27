@@ -1,0 +1,74 @@
+==================================================
+IMPORT STATION READINGS
+==================================================
+
+Input File : transformed_data/cleaned_data_agencyB_20260727_170122_20260721_181508_20260716_155928_pollution1_clean_transformed.csv
+Target Table : pollution_station_reading
+Batch Size : 500
+
+Schema Validation
+--------------------------------
+Schema Validation Passed
+
+Batch 1 : 500 inserted, 0 duplicates skipped
+Batch 2 : 500 inserted, 0 duplicates skipped
+Batch 3 : 500 inserted, 0 duplicates skipped
+Batch 4 : 285 inserted, 0 duplicates skipped
+
+==================================================
+IMPORT SUMMARY
+==================================================
+
+Rows Read                    : 1785
+Rows Prepared                : 1785
+Rows Inserted                : 1785
+Duplicate Rows Skipped       : 0
+Pre-Insert Rejections        : 0
+Database Rejections          : 0
+Batches Processed            : 4
+Batches Failed               : 0
+
+Pre-Insert Rejection Reasons
+--------------------------------
+No validation failures.
+
+Database Errors
+--------------------------------
+No database errors.
+
+Database Mapping
+--------------------------------
+station_id         -> station_id
+reading_timestamp  -> reading_timestamp
+pollutant_id       -> pollutant_id
+pollutant_min      -> pollutant_min
+pollutant_avg      -> pollutant_avg
+pollutant_max      -> pollutant_max
+
+Columns Not Stored
+--------------------------------
+station_name
+Reason : Already represented using station_id.
+
+city
+Reason : Available through station_master.
+
+state
+Reason : Available through city_master.
+
+latitude
+Reason : Stored in station_master.
+
+longitude
+Reason : Stored in station_master.
+
+country
+Reason : Available through state hierarchy.
+
+==================================================
+IMPORT COMPLETED
+==================================================
+
+Execution Time : 2.38 seconds
+Rejected File : Not Created
+Log File : logs/cleaned_data_agencyB_20260727_170122_20260721_181508_20260716_155928_pollution1_clean_transformed_import.log

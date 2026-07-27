@@ -1,0 +1,77 @@
+==================================================
+TRANSFORM SCHEMA B
+==================================================
+
+
+==================================================
+TRANSFORMATION SUMMARY
+==================================================
+
+Rows Read              : 3493
+Rows Transformed       : 1791
+Rows Rejected          : 1702
+
+Exact State Matches    : 3490
+Exact City Matches     : 1791
+Alias Matches          : 196
+
+Existing Stations      : 1791
+New Stations Created   : 0
+
+Unknown States         : 3
+Unknown Cities         : 1699
+
+Rejected Reasons
+--------------------------------
+Unknown City : 1699
+Unknown State : 3
+
+Database Mapping
+--------------------------------
+station            -> station_id
+last_update        -> reading_timestamp
+pollutant_id       -> pollutant_id
+pollutant_min      -> pollutant_min
+pollutant_avg      -> pollutant_avg
+pollutant_max      -> pollutant_max
+
+Columns Not Stored
+--------------------------------
+country
+Reason : Available through state hierarchy.
+
+state
+Reason : Replaced by state_id via city_master.
+
+city
+Reason : Replaced by city_id.
+
+station
+Reason : Replaced by station_id.
+
+latitude
+Reason : Stored in station_master.
+
+longitude
+Reason : Stored in station_master.
+
+year
+Reason : Derived from reading_timestamp.
+
+month
+Reason : Derived from reading_timestamp.
+
+quarter
+Reason : Derived from reading_timestamp.
+
+season
+Reason : Derived using season_master.
+
+==================================================
+TRANSFORMATION COMPLETED
+==================================================
+
+Execution Time : 2.29 seconds
+Output File    : transformed_data/cleaned_data_agencyB_pollution_reject_clean_transformed.csv
+Rejected File  : rejected_data/cleaned_data_agencyB_pollution_reject_clean_transform_rejected.csv
+Log File       : logs/cleaned_data_agencyB_pollution_reject_clean_transform.log
