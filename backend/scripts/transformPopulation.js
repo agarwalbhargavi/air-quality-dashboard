@@ -1,73 +1,88 @@
 const fs = require("fs");
+const path = require("path");
 const csv = require("csv-parser");
 const { createObjectCsvWriter } = require("csv-writer");
 
-if (!fs.existsSync("./transformed_data")) {
-    fs.mkdirSync("./transformed_data");
+const inputFile = "./cleaned_data/population_clean.csv";
+const outputDirectory = "./transformed_data";
+const outputFile = path.join(
+    outputDirectory,
+    "population_transformed.csv"
+);
+
+if (!fs.existsSync(outputDirectory)) {
+    fs.mkdirSync(outputDirectory, { recursive: true });
 }
 
 const transformedRows = [];
 
-fs.createReadStream("./cleaned_data/population_clean.csv")
-.pipe(csv())
+fs.createReadStream(inputFile)
+    .pipe(csv())
+    .on("data", (row) => {
 
-.on("data",(row)=>{
+        transformedRows.push({
+            city_name: row.city_name,
+            population_year: 2011,
+            population_count: Number(row.population_count),
+            area_sq_km:
+                row.area_sq_km === ""
+                    ? null
+                    : Number(row.area_sq_km),
+        });
 
-    const population = Number(row.Population);
-    const area = Number(row.Area);
-    const density = Number(row.Density);
+    })
+    .on("end", async () => {
 
-    let category="";
+        try {
 
-    if(population<1000000)
-        category="Small";
+            const csvWriter = createObjectCsvWriter({
+                path: outputFile,
+                header: [
+                    {
+                        id: "city_name",
+                        title: "city_name",
+                    },
+                    {
+                        id: "population_year",
+                        title: "population_year",
+                    },
+                    {
+                        id: "population_count",
+                        title: "population_count",
+                    },
+                    {
+                        id: "area_sq_km",
+                        title: "area_sq_km",
+                    },
+                ],
+            });
 
-    else if(population<5000000)
-        category="Medium";
+            await csvWriter.writeRecords(transformedRows);
 
-    else
-        category="Large";
+            console.log("\n======================================");
+            console.log(" POPULATION TRANSFORMATION COMPLETE");
+            console.log("======================================");
 
-    transformedRows.push({
+            console.log("Rows Processed:", transformedRows.length);
 
-        city:row.City,
+            console.log("\nTransformed file saved successfully!");
+            console.log("Location:", outputFile);
 
-        population,
+        } catch (error) {
 
-        area,
+            console.error(
+                "Error writing transformed CSV:",
+                error.message
+            );
 
-        density,
+        }
 
-        population_category:category
+    })
+    .on("error", (error) => {
+
+        console.error(
+            "Error reading cleaned CSV:",
+            error.message
+        );
 
     });
-
-})
-
-.on("end",async()=>{
-
-    const writer=createObjectCsvWriter({
-
-        path:"./transformed_data/population_transformed.csv",
-
-        header:[
-
-    {id:"city",title:"city"},
-
-    {id:"population",title:"population"},
-
-    {id:"area",title:"area"},
-
-    {id:"density",title:"density"},
-
-    {id:"population_category",title:"population_category"}
-
-]
-
-    });
-
-    await writer.writeRecords(transformedRows);
-
-    console.log("Population Transformation Completed");
-
-});

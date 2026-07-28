@@ -1,20 +1,18 @@
-import StatePollutionChart from "./charts/StatePollutionChart";
-import "./App.css";
+import SeasonalSwingsChart from "./components/SeasonalSwingsChart.jsx";
+import PopulationWeightageChart from "./components/PopulationWeightageChart.jsx";
 
 function App() {
     return (
-        <main className="dashboard">
-            <header className="dashboard-header">
-                <h1>Air Quality Monitoring Dashboard</h1>
-                <p>
-                    State-wise average PM2.5 levels across India
-                </p>
-            </header>
-
-            <div className="chart-card">
-                <StatePollutionChart />
-            </div>
-        </main>
+        <div
+            style={{
+                width: "90%",
+                margin: "auto",
+                paddingTop: "30px"
+            }}
+        >
+            <SeasonalSwingsChart />
+            <PopulationWeightageChart />
+        </div>
     );
 }
 

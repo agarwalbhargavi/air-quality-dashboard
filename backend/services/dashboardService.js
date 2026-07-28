@@ -465,7 +465,7 @@ async function getPopulationWeightage(query) {
                 cm.city_id,
                 cm.city_name,
                 sm.state_name,
-                MAX(pop.population)::bigint AS population,
+                MAX(pop.population_count)::bigint AS population,
                 AVG(pcd.aqi) AS average_aqi
             FROM pollution_city_day pcd
             INNER JOIN city_master cm
@@ -475,8 +475,8 @@ async function getPopulationWeightage(query) {
             INNER JOIN population pop
                 ON cm.city_id = pop.city_id
             WHERE pcd.aqi IS NOT NULL
-              AND pop.population IS NOT NULL
-              AND pop.population > 0
+              AND pop.population_count IS NOT NULL
+              AND pop.population_count > 0
             GROUP BY
                 cm.city_id,
                 cm.city_name,

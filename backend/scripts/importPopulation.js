@@ -2,141 +2,148 @@ require("dotenv").config();
 
 const fs = require("fs");
 const csv = require("csv-parser");
-const { Pool } = require("pg");
+const pool = require("../config/db");
 
-const pool = new Pool({
+const inputFile = "./transformed_data/population_transformed.csv";
 
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    database: process.env.DB_NAME,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    ssl: {
-        rejectUnauthorized: false
-    }
+function normalizeCityName(city) {
+    const mapping = {
+        "Viskhapatnam (vijag)": "Vishakhapatnam",
+        "Greater Warangal": "Warangal",
+        "New Town Kolkata": "Kolkata",
+        "Nashik": "Nasik",
+        "Rourkela": "Raurkela",
+        "Tiruvanantapuram": "Thiruvananthapuram",
+        "Puduchery": "Puducherry",
+        "Bengaluru": "Bangalore",
+        "Pimpri- Chinchwad": "Pimpri-Chinchwad",
+        "Hubli Dharwad": "Hubballi-Dharwad",
+        "Kalyandombivali": "Kalyan-Dombivli",
+        "Mangalore": "Mangaluru",
+        "Allahabad": "Prayagraj",
+        "Tirupppur": "Tiruppur",
+        "Tiruchirapalli": "Tiruchirappalli"
+    };
 
-});
-
-const rows = [];
-
-fs.createReadStream("./transformed_data/population_transformed.csv")
-
-.pipe(csv())
-
-.on("data", (row) => {
-
-    rows.push(row);
-
-})
-
-.on("end", async () => {
-
-    console.log(`Importing ${rows.length} population records...`);
-
-    let imported = 0;
-    let skipped = 0;
-    let cityNotFound = 0;
-
-    try {
-
-        for (const row of rows) {
-
-            const cityName = (row.city || "").trim();
-
-            if (!cityName)
-                continue;
-
-            let cityResult = await pool.query(
-`
-SELECT city_id
-FROM city_master
-WHERE LOWER(city)=LOWER($1)
-`,
-[cityName]
-);
-
-if(cityResult.rows.length===0){
-
-    cityResult = await pool.query(
-    `
-    SELECT city_id
-    FROM city_anomaly
-    WHERE LOWER(city_alias)=LOWER($1)
-    `,
-    [cityName]
-    );
-
+    return mapping[city.trim()] || city.trim();
 }
 
-            
+async function importPopulation() {
 
-            if (cityResult.rows.length === 0) {
+    const rows = [];
 
-                console.log("City not found :", cityName);
+    fs.createReadStream(inputFile)
+        .pipe(csv())
+        .on("data", (row) => rows.push(row))
 
-                cityNotFound++;
+        .on("end", async () => {
 
-                continue;
+            console.log("\n======================================");
+            console.log("IMPORTING POPULATION DATA");
+            console.log("======================================");
+
+            let imported = 0;
+            let skipped = 0;
+
+            const skippedCities = [];
+
+            for (const row of rows) {
+
+                try {
+
+                    let cityName = row.city_name.trim();
+
+                    if (
+                        cityName.toLowerCase() === "total" ||
+                        cityName.toLowerCase() === "average"
+                    ) {
+                        skipped++;
+                        continue;
+                    }
+
+                    cityName = normalizeCityName(cityName);
+
+                    const cityResult = await pool.query(
+                        `
+                        SELECT city_id
+                        FROM city_master
+                        WHERE LOWER(city_name)=LOWER($1)
+                        LIMIT 1
+                        `,
+                        [cityName]
+                    );
+
+                    if (cityResult.rows.length === 0) {
+                        console.log(`City not found : ${cityName}`);
+                        skipped++;
+                        skippedCities.push(cityName);
+                        continue;
+                    }
+
+                    const cityId = cityResult.rows[0].city_id;
+
+                    await pool.query(
+                        `
+                        INSERT INTO population
+                        (
+                            city_id,
+                            population_year,
+                            population_count,
+                            area_sq_km
+                        )
+                        VALUES ($1,$2,$3,$4)
+                        ON CONFLICT (city_id,population_year)
+                        DO NOTHING
+                        `,
+                        [
+                            cityId,
+                            Number(row.population_year),
+                            Number(row.population_count),
+                            row.area_sq_km === ""
+                                ? null
+                                : Number(row.area_sq_km)
+                        ]
+                    );
+
+                    imported++;
+
+                } catch (err) {
+
+                    console.log(`Error importing ${row.city_name}`);
+                    console.log(err.message);
+
+                    skipped++;
+                    skippedCities.push(row.city_name);
+
+                }
 
             }
 
-            const city_id = cityResult.rows[0].city_id;
+            console.log("\n======================================");
+            console.log("IMPORT COMPLETED");
+            console.log("======================================");
 
-            const result = await pool.query(
+            console.log("Imported :", imported);
+            console.log("Skipped :", skipped);
 
-                `
-                INSERT INTO population
-                (
-                    city_id,
-                    population,
-                    area,
-                    density,
-                    population_category
-                )
-                VALUES
-                (
-                    $1,$2,$3,$4,$5
-                )
-                ON CONFLICT(city_id)
-                DO NOTHING
-                `,
-                [
+            if (skippedCities.length) {
 
-                    city_id,
-                    Number(row.population),
-                    Number(row.area),
-                    Number(row.density),
-                    row.population_category
+                console.log("\nSkipped Cities:");
 
-                ]
+                skippedCities.forEach(city => {
+                    console.log("-", city);
+                });
 
-            );
+            }
 
-            if (result.rowCount === 1)
-                imported++;
-            else
-                skipped++;
+            await pool.end();
 
-        }
+        })
 
-        console.log("--------------------------------");
-        console.log("Population Imported Successfully!");
-        console.log("Imported :", imported);
-        console.log("Skipped :", skipped);
-        console.log("City Not Found :", cityNotFound);
+        .on("error", (err) => {
+            console.error("Error reading CSV:", err.message);
+        });
 
-    }
+}
 
-    catch (err) {
-
-        console.error(err);
-
-    }
-
-    finally {
-
-        await pool.end();
-
-    }
-
-});
+importPopulation();
