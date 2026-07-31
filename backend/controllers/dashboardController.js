@@ -102,6 +102,16 @@ async function getPopulationWeightage(req, res, next) {
     }
 }
 
+async function getAvailableYears(req, res, next) {
+    try {
+        const result = await dashboardService.getAvailableYears();
+
+        return res.status(200).json(result);
+    } catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getStatePollution,
     getCityPollution,
@@ -110,4 +120,5 @@ module.exports = {
     getPopulationVsPollution,
     getSeasonalSwings,
     getPopulationWeightage,
+    getAvailableYears,
 };

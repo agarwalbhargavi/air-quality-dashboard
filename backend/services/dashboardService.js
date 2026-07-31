@@ -382,6 +382,7 @@ async function getPopulationVsPollution(query) {
 
 async function getSeasonalSwings(query) {
     const season = normalizeSeason(query.season);
+    const year = parseInt(query.year);
 
     if (!season) {
         throw new Error(
@@ -404,7 +405,8 @@ async function getSeasonalSwings(query) {
             ON cm.state_id = sm.state_id
         WHERE pcd.aqi IS NOT NULL
           AND EXTRACT(MONTH FROM pcd.observation_date)::integer = ANY($1::integer[])
-        GROUP BY
+          AND EXTRACT(YEAR FROM pcd.observation_date) = $2
+          GROUP BY
             cm.city_id,
             cm.city_name,
             sm.state_name
@@ -413,18 +415,19 @@ async function getSeasonalSwings(query) {
         LIMIT 5;
     `;
 
-    const result = await pool.query(sql, [months]);
+    const result = await pool.query(sql, [months, year]);
 
     return {
         chart: "bar",
         title: `Top 5 Cities with the Worst AQI in ${formatSeasonName(
             season
-        )}`,
+        )} ${year}`,
         xAxis: "city_name",
         yAxis: "average_aqi",
         unit: "AQI",
         filters: {
             season,
+            year,
             months,
         },
         data: result.rows,
@@ -704,7 +707,21 @@ function formatSeasonName(season) {
 
     return season.charAt(0).toUpperCase() + season.slice(1);
 }
+async function getAvailableYears() {
+    const sql = `
+        SELECT DISTINCT
+            EXTRACT(YEAR FROM observation_date)::integer AS year
+        FROM pollution_city_day
+        WHERE observation_date IS NOT NULL
+        ORDER BY year;
+    `;
 
+    const result = await pool.query(sql);
+
+    return {
+        years: result.rows.map(row => row.year)
+    };
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -720,4 +737,6 @@ module.exports = {
     getPopulationVsPollution,
     getSeasonalSwings,
     getPopulationWeightage,
+    getAvailableYears,
+
 };

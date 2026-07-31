@@ -1,0 +1,19 @@
+[7/29/2026, 5:51:38 PM] [INFO] ========================================
+[7/29/2026, 5:51:38 PM] [INFO] Starting ETL Process...
+[7/29/2026, 5:51:38 PM] [INFO] ========================================
+[7/29/2026, 5:51:38 PM] [INFO] 
+[7/29/2026, 5:51:38 PM] [INFO] ========================================
+[7/29/2026, 5:51:38 PM] [INFO] Agency : AgencyA
+[7/29/2026, 5:51:38 PM] [INFO] Schema : SchemaA
+[7/29/2026, 5:51:38 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyA
+[7/29/2026, 5:51:38 PM] [INFO] No files found.
+[7/29/2026, 5:51:38 PM] [INFO] 
+[7/29/2026, 5:51:38 PM] [INFO] ========================================
+[7/29/2026, 5:51:38 PM] [INFO] Agency : AgencyB
+[7/29/2026, 5:51:38 PM] [INFO] Schema : SchemaB
+[7/29/2026, 5:51:38 PM] [INFO] Folder : /Users/bhargaviagarwal/Desktop/drop_folder/agencyB
+[7/29/2026, 5:51:38 PM] [INFO] No files found.
+[7/29/2026, 5:51:38 PM] [INFO] 
+[7/29/2026, 5:51:38 PM] [INFO] ========================================
+[7/29/2026, 5:51:38 PM] [INFO] ETL Process Completed
+[7/29/2026, 5:51:38 PM] [INFO] ========================================

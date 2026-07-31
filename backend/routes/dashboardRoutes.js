@@ -41,4 +41,6 @@ router.get(
     dashboardController.getPopulationWeightage
 );
 
+router.get("/available-years", dashboardController.getAvailableYears);
+
 module.exports = router;
