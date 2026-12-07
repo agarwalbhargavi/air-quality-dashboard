@@ -245,16 +245,3 @@ npm run dev
 
 
 
-# 👩‍💻 Author
-
-**Bhargavi Agrawal**
-
-Built as a full-stack data engineering and visualization project demonstrating:
-
-- ETL Pipeline Development
-- PostgreSQL Database Design
-- Backend API Development
-- React Dashboard Development
-- Data Visualization
-- Full-Stack Web Development
-
